@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Auto-restored theme variables */
+    --font-mono: 'Courier New', monospace;
+    --shadow-x: 0px;
+    --shadow-y: 1px;
+    --shadow-blur: 2px;
+    --shadow-spread: 0px;
+    --shadow-opacity: 0.05;
+    --shadow-color: #000000;
+    --shadow-rgb: 0 0 0;
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-sm: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-md: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-lg: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
+    --shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+  }
+}
+
+@layer base {
+  :root, .dark {
+    --background: 250 35% 7%;
+    --foreground: 240 20% 97%;
+    --muted: 250 20% 18%;
+    --muted-foreground: 245 12% 68%;
+    --popover: 250 30% 11%;
+    --popover-foreground: 240 20% 97%;
+    --border: 0 0% 100% / 0.12;
+    --input: 0 0% 100% / 0.14;
+    --card: 250 30% 12%;
+    --card-foreground: 240 20% 97%;
+    --primary: 338 90% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 22% 20%;
+    --secondary-foreground: 240 20% 97%;
+    --accent: 32 95% 60%;
+    --accent-foreground: 250 35% 7%;
+    --destructive: 0 80% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 338 90% 62%;
+    --radius: 1rem;
+    --chart-1: 338 90% 62%;
+    --chart-2: 32 95% 60%;
+    --chart-3: 275 75% 65%;
+    --chart-4: 190 85% 55%;
+    --chart-5: 150 60% 50%;
+    --sidebar-background: 250 30% 10%;
+    --sidebar-foreground: 240 20% 97%;
+    --sidebar-primary: 338 90% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 22% 20%;
+    --sidebar-accent-foreground: 240 20% 97%;
+    --sidebar-border: 0 0% 100% / 0.1;
+    --sidebar-ring: 338 90% 62%;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased min-h-screen;
+    background-image:
+      radial-gradient(40rem 40rem at 10% -10%, hsl(338 90% 55% / 0.35), transparent 60%),
+      radial-gradient(35rem 35rem at 100% 10%, hsl(275 75% 55% / 0.3), transparent 60%),
+      radial-gradient(40rem 30rem at 50% 110%, hsl(32 95% 55% / 0.22), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl;
+    box-shadow: var(--shadow-glass), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong { @apply glass bg-white/[0.1]; }
+  .ig-gradient { background-image: linear-gradient(135deg, hsl(32 95% 60%), hsl(338 90% 62%), hsl(275 75% 62%)); }
+  .text-gradient { @apply ig-gradient bg-clip-text text-transparent; }
+}
